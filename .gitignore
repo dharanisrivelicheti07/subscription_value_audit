@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+
+# Raw downloaded datasets
+data/raw/*
+!data/raw/.gitkeep
+
+# VS Code local settings
+.vscode/
