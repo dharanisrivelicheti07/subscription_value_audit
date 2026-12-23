@@ -2,70 +2,125 @@
 
 ## 1. Project Overview
 
-Subscription Value Auditor is a Machine Learning and statistical analytics project designed to audit subscription spending and user behaviour.
+**Subscription Value Auditor** is a data analytics and machine learning project designed to analyse users' subscription spending and usage behaviour.
 
-Instead of acting like a basic expense tracker, it combines billing history with watch and usage logs to measure **effective cost-per-hour**, identify wasted spending, flag low-usage risk before the next auto-renewal date, and recommend actionable decisions (Keep, Downgrade, Pause, or Cancel).
+The project aims to identify underused subscriptions, estimate potential wasted spending, analyse customer churn risk, segment users based on their behaviour, and provide recommendations to optimize subscription expenses.
 
-It focuses on Indian subscription services, realistic user behaviour, and INR-based billing.
+The project uses Python, Pandas, NumPy, Matplotlib and Machine Learning techniques.
 
-## 2. Project Objectives
+## 2. Problem Statement
 
-- Analyse monthly and annual subscription expenses normalized to monthly INR equivalents.
-- Identify unused, underutilised, and overpaid-tier subscriptions.
-- Calculate effective cost-per-hour (₹/hour) and wasted subscription spending.
-- Analyse user behaviour across different devices and shared profiles.
-- Measure 90-day usage-decay slopes and test whether weekend-only usage signals upcoming abandonment.
-- Predict low-usage risk before the next auto-renewal date.
-- Segment subscription plans into **Daily Essential**, **Weekend Occasional**, and **Zombie Drain**.
-- Visualize wasted subscriptions clearly using a Matplotlib bubble scatter plot.
+People often subscribe to multiple digital services but do not use all of them regularly. This can lead to unnecessary recurring expenses and wasted money.
 
-## 3. Dataset Description
+The Subscription Value Auditor aims to solve this problem by analysing subscription billing records and usage patterns to:
 
-The project uses two types of datasets:
+- Identify subscriptions with low usage.
+- Analyse monthly subscription expenses.
+- Detect potential subscription churn risk.
+- Understand different user behaviour patterns.
+- Recommend ways to optimize subscription spending.
 
-### A. Indian Synthetic Multi-User Dataset
+## 3. Project Objectives
 
-The main dataset is generated using Python, NumPy, and Pandas.
+- Generate and analyse subscription datasets.
+- Understand user subscription behaviour.
+- Calculate spending across different services.
+- Identify underused subscriptions.
+- Analyse simulated churn risk.
+- Perform user segmentation using clustering.
+- Develop machine learning models.
+- Build a dashboard to present analytical insights.
 
-It simulates multiple Indian users with different subscription plans, billing records, and daily usage patterns over a 90-day period.
+## 4. Technologies Used
 
-The synthetic dataset includes:
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| NumPy | Numerical operations and data generation |
+| Pandas | Data manipulation and analysis |
+| Matplotlib | Data visualization |
+| SciPy | Statistical analysis |
+| Scikit-learn | Machine learning |
+| Jupyter Notebook | Development and experimentation |
+| Git and GitHub | Version control |
 
-- Indian users with different age groups and city tiers.
-- Multiple Indian subscription services and screen tiers.
-- Monthly and annual billing cycles.
-- INR-based subscription prices.
-- Different devices and shared user profiles.
-- Regular, weekend-only, seasonal, and inactive (zombie) usage behaviour.
+## 5. Project Structure
 
-### B. Real-Format Kaggle Dataset Demonstration
+```text
+Subscription_Analytics/
+│
+├── data/
+│   ├── raw/
+│   │   └── Original external datasets
+│   │
+│   └── processed/
+│       ├── users.csv
+│       ├── subscriptions.csv
+│       ├── daily_usage.csv
+│       ├── plan_catalog.csv
+│       ├── billing.csv
+│       └── usage_logs.csv
+│
+├── notebooks/
+│   └── data_generation.ipynb
+│
+├── src/
+│   └── Source code for future modules
+│
+├── .gitignore
+├── README.md
+└── .venv/
+```
 
-A Spotify Streaming History dataset from Kaggle is used to demonstrate parsing and preprocessing of real-format streaming logs.
+## 6. Dataset Description
 
-Dataset source:
+The project currently contains six processed CSV datasets.
 
-https://www.kaggle.com/datasets/sgoutami/spotify-streaming-history
+### 6.1 users.csv
 
-Important fields include:
+Contains user demographic information and behaviour categories.
 
-- `ts` – Playback timestamp.
-- `ms_played` – Duration played in milliseconds.
-- `platform` – Device or platform used.
+Columns:
+- `user_id`
+- `age`
+- `city_tier`
+- `behavior_archetype`
 
-This dataset is used as a separate real-format parsing demonstration and not as the main Indian multi-user billing dataset.
+### 6.2 subscriptions.csv
 
-## 4. Main Dataset Files
+Contains subscription information, monthly fees and simulated churn-risk labels.
 
-| Dataset | Location | Description |
-|---|---|---|
-| `users.csv` | `data/raw/` | User demographic and location information |
-| `subscriptions.csv` | `data/raw/` | Subscription ownership and plan details |
-| `billing.csv` | `data/raw/` | Payment, billing cycle, and renewal information |
-| `usage_logs.csv` | `data/raw/` | Raw session-level usage logs with device and profile details |
-| `daily_usage.csv` | `data/processed/` | Cleaned daily usage rollup aggregated from `usage_logs.csv` |
+Columns:
+- `subscription_id`
+- `user_id`
+- `service`
+- `monthly_fee`
+- `last_30_usage`
+- `churned`
+- `low_usage_next_cycle`
+- `churn_risk_score`
+- `previous_active_days`
+- `recent_active_days`
+- `failed_payment_count`
 
-### Planned Billing Columns
+### 6.3 plan_catalog.csv
 
+Contains the available subscription plans and their characteristics.
+
+Columns:
+- `service`
+- `plan_name`
+- `plan_category`
+- `billing_cycle`
+- `price_inr`
+- `screen_limit`
+- `profile_limit`
+
+### 6.4 billing.csv
+
+Contains simulated subscription billing and payment information.
+
+Columns:
 - `billing_id`
 - `subscription_id`
 - `user_id`
@@ -75,12 +130,15 @@ This dataset is used as a separate real-format parsing demonstration and not as 
 - `billing_cycle`
 - `amount_inr`
 - `billing_date`
-- `next_billing_date`
 - `payment_status`
+- `next_billing_date`
 - `auto_renew`
 
-### Planned Usage Log Columns
+### 6.5 usage_logs.csv
 
+Contains daily subscription usage information over a 90-day period.
+
+Columns:
 - `log_id`
 - `subscription_id`
 - `user_id`
@@ -94,189 +152,135 @@ This dataset is used as a separate real-format parsing demonstration and not as 
 - `is_active`
 - `storage_used_gb`
 
-## 5. Subscription Plans and Categories
+### 6.6 daily_usage.csv
 
-The project includes seven Indian subscription services, including multiple Netflix screen tiers to support Smart TV usage, shared profiles, and tier-downgrade recommendations.
+An additional daily usage dataset retained from the initial data-generation stage. It is kept separate from the newer, more detailed `usage_logs.csv` dataset to avoid duplicate usage analysis.
 
-| Service | Selected Plan | Reference Price | Billing Cycle | Category |
-|---|---|---:|---|---|
-| Netflix | Mobile | ₹149 | Monthly | Time |
-| Netflix | Standard (Multi-Screen) | ₹499 | Monthly | Time |
-| Netflix | Premium (4K + TV) | ₹649 | Monthly | Time |
-| JioHotstar | Super | ₹149 | Monthly | Time |
-| Amazon Prime | Prime | ₹1,499 | Annual | Hybrid (Time + Utility) |
-| Spotify | Standard | ₹139 | Monthly | Time |
-| Google One | Basic 100 GB | ₹1,300 | Annual | Utility |
-| YouTube Premium | Individual | ₹149 | Monthly | Time |
-| cult.fit | ELITE | ₹17,250 | Annual | Time |
+## 7. Subscription Services
 
-*Prices are reference values and may vary based on location, promotions, and provider pricing changes.*
+The synthetic dataset covers six services:
 
-### Time-Based Subscriptions
-
-Evaluated using activity, watch/listening duration, and effective ₹-per-hour:
-
-- Netflix (Mobile, Standard, Premium)
+- Netflix
 - JioHotstar
+- Amazon Prime
 - Spotify
-- YouTube Premium
+- Google One
 - cult.fit
 
-### Utility-Based & Hybrid Subscriptions
+The project uses two plan categories:
 
-- **Google One (Utility):** Evaluated using storage consumption (`storage_used_gb`) rather than viewing minutes.
-- **Amazon Prime (Hybrid):** Evaluated with a note for bundled shopping/delivery value alongside Prime Video watch hours.
+- **Time:** Streaming, music and fitness subscriptions.
+- **Utility:** Cloud storage services such as Google One.
 
-## 6. Important Dataset Features
+Both monthly and annual billing cycles are represented where applicable.
 
-### Device Type
+## 8. User Behaviour Archetypes
 
-Records the device used by the user (also used to detect overpaid TV plans watched mostly on mobile):
+Users are assigned one of five synthetic behaviour categories:
 
-- Mobile
-- Desktop
-- Laptop
-- Smart TV
-- Tablet
+| Behaviour | Description |
+|---|---|
+| daily_essential | Users who regularly use their subscriptions |
+| weekend_occasional | Users who mainly use subscriptions on weekends |
+| fading_habit | Users whose usage gradually decreases |
+| seasonal_burst | Users who increase usage during specific periods |
+| zombie_drain | Users who rarely use their subscriptions |
 
-### Profile Name
+These categories help analyse differences in subscription usage behaviour.
 
-Identifies the individual profile using a shared or personal subscription:
+## 9. Data Generation Methodology
 
-- Rahul
-- Priya
-- Family
-- Kids
-- Personal
+The initial datasets are generated using Python, NumPy and Pandas.
 
-### Plan Category
+The data-generation process includes:
 
-Classifies subscriptions into:
+1. Creating 1,000 synthetic users.
+2. Assigning behaviour archetypes.
+3. Generating 2,037 subscription records.
+4. Creating a catalogue of 19 subscription plans.
+5. Generating billing and payment records.
+6. Simulating 90 days of subscription usage.
+7. Generating rule-based churn-risk and low-usage labels.
 
-- `Time`
-- `Utility`
-- `Hybrid`
+The billing and usage datasets are connected through subscription and user identifiers.
 
-## 7. Edge Cases & Data Handling Rules
+## 10. Exploratory Data Analysis (EDA)
 
-The synthetic dataset includes realistic edge cases:
+Initial exploratory analysis has been performed to understand subscription distribution, spending, usage and churn risk.
 
-1. Zero-usage subscriptions (0 hours logged in a billing cycle).
-2. Very low subscription usage.
-3. Unusually high usage.
-4. Seasonal usage bursts (e.g., IPL on JioHotstar).
-5. Annual subscription payments.
-6. Failed and successful payments.
-7. Multiple profiles sharing a single multi-screen subscription.
-8. Zombie subscriptions with recurring payments and consecutive idle weeks.
+### Key Findings
 
-### Data Handling Rules
+**Subscription Distribution**
+- JioHotstar has the highest number of subscriptions (350).
+- Google One has the lowest number of subscriptions (329).
 
-- **Zero-hour division guard:** Apply a minimum-hours floor (e.g., $\max(\text{hours}, 0.25)$) or cap effective cost-per-hour at the monthly fee so 0-hour plans do not cause divide-by-zero errors.
-- **Zero usage $\neq$ cancellation:** Zero usage flags high waste/risk, not automatic cancellation.
-- **Failed payments:** Excluded from actual monthly spend totals.
-- **Billing normalization:** Annual payments are converted to monthly INR equivalents when comparing monthly value.
-- **Missing vs. zero usage:** Missing log entries are distinguished from genuine zero-activity days.
-- **Shared accounts:** Usage is aggregated across all active profiles before declaring a household plan unused.
-- **Utility plans:** Excluded from pure cost-per-hour penalties and evaluated on resource utilization.
-- **Seasonal spikes:** Evaluated over a 90-day rolling window so seasonal bursts are not misclassified as anomalies.
-- **No data leakage:** Chronological train-test splits are used so future usage never leaks into pre-renewal predictions.
+**Subscription Spending**
+- cult.fit contributes the highest total monthly subscription spending.
+- cult.fit also has the highest average monthly fee in the synthetic subscription records.
 
-## 8. Technology Stack
+**Usage Analysis**
+- JioHotstar has the highest average daily usage among the services.
+- Active usage percentages are approximately 47–49% across services.
 
-- Python
-- NumPy
-- Pandas
-- SciPy
-- Scikit-learn
-- Matplotlib
-- Jupyter Notebook
+**Underused Subscriptions**
+- Underused subscriptions are defined as subscriptions with five or fewer active days in the recent 30-day period.
+- 562 subscriptions meet this definition.
+- Their associated monthly subscription fees total ₹1,71,606.
 
-## 9. Statistical & Machine Learning Approach
+**Churn Risk Analysis**
+- 214 subscriptions are classified as high risk.
+- This represents approximately 10.51% of all subscriptions.
+- Google One has the highest high-risk percentage among the services.
 
-### Exploratory Data Analysis (EDA)
+**Google One Storage Analysis**
+- Average storage consumption: 96.60 GB.
+- Median storage consumption: 95.43 GB.
+- Minimum storage consumption: 9.94 GB.
+- Maximum storage consumption: 180.26 GB.
 
-Understand spending patterns, device splits, profile usage, and overall subscription utilisation.
+## 11. Important Data Assumptions and Limitations
 
-### Feature Engineering
+- The main datasets are synthetically generated for educational and analytical purposes.
+- Subscription fees are illustrative values based on the initial synthetic dataset and are not verified current provider prices.
+- Churn labels are generated using rule-based risk scoring. They do not represent actual customer cancellations.
+- `low_usage_next_cycle` is a simulated proxy label, not a confirmed future usage outcome.
+- Google One is a utility service, so storage consumption is analysed separately from usage minutes.
+- Underused subscription spending represents associated recurring fees, not guaranteed savings.
+- The `usage_logs.csv` dataset is the primary source for the current 90-day usage analysis.
 
-Create value and behavioural features including:
+## 12. Future Scope
 
-- Normalized monthly subscription spending (₹).
-- Effective cost-per-hour (₹/hour) with a minimum-hours floor.
-- Consecutive low-activity weeks.
-- 90-day usage-decay slope.
-- Weekend-only usage ratio.
-- Days since last usage and subscription utilisation percentage.
+The upcoming development stages include:
 
-### Statistical Analysis (SciPy)
+1. Feature engineering.
+2. Data preprocessing.
+3. Churn prediction using classification algorithms.
+4. User segmentation using clustering algorithms.
+5. Subscription optimization recommendations.
+6. Interactive dashboard development.
 
-- **90-Day Usage-Decay Slopes:** Fit linear trend slopes across 12–13 weeks of activity to detect fading habits early.
-- **Chi-Square Test of Independence:** Test whether weekend-only usage significantly correlates with upcoming subscription abandonment.
+The final objective is to create a data-driven system that helps users understand their subscription habits and make better spending decisions.
 
-### Supervised Learning: Logistic Regression
+## 13. Project Status
 
-Train a Logistic Regression classifier (with feature scaling via `StandardScaler`) to predict **low-usage risk before the next auto-renewal date**.
+**Completed:**
+- Project setup and folder structure.
+- Synthetic dataset generation.
+- Subscription plan catalogue.
+- Billing and usage-log generation.
+- Simulated churn-risk labels.
+- Dataset validation.
+- Initial exploratory data analysis.
 
-### Unsupervised Learning: K-Means Clustering ($k = 3$)
+**Upcoming:**
+- Feature engineering and preprocessing.
+- Machine learning model development.
+- User segmentation.
+- Recommendation system.
+- Dashboard development.
 
-Segment active subscription plans into three interpretable tiers:
+---
 
-- **Daily Essential** – High hours, low ₹/hour, steady usage.
-- **Weekend Occasional** – Moderate hours, concentrated on weekends.
-- **Zombie Drain** – Low or zero hours, high ₹/hour, long idle streaks.
-
-### Decision Visualization (Matplotlib)
-
-Build a **bubble scatter plot** of **Monthly Fee (₹) vs. Hours Used**, sizing each bubble by **cost-per-hour (₹/hour)** so wasted subscriptions in the top-left quadrant stand out immediately.
-
-## 10. Project Structure
-
-```text
-Subscription_Analytics/
-│
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── notebooks/
-│   └── data_generation.ipynb
-│
-├── src/
-│
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-## 11. Data Sources and Limitations
-
-- The main Indian multi-user dataset is synthetically generated.
-- The Spotify Kaggle dataset is used for real-format log parsing demonstrations.
-- Subscription prices are reference prices and may change.
-- Synthetic data is intended for educational and experimental purposes.
-- Machine Learning performance on synthetic data does not establish real-world predictive accuracy.
-
-## 12. Project Progress
-
-- [x] Workspace setup
-- [x] Python virtual environment setup
-- [x] Initial synthetic user dataset generation
-- [x] Initial subscription dataset generation
-- [x] Initial daily usage dataset generation
-- [ ] Finalise billing and usage log schemas
-- [ ] Complete subscription pricing reference
-- [ ] Generate billing dataset
-- [ ] Generate detailed usage logs
-- [ ] Download and parse Kaggle streaming history
-- [ ] Data cleaning and preprocessing
-- [ ] Exploratory Data Analysis
-- [ ] Statistical testing (90-day decay slopes & chi-square)
-- [ ] Feature engineering
-- [ ] Machine Learning model development (Logistic Regression & K-Means)
-- [ ] Model evaluation & Matplotlib bubble scatter plot
-- [ ] Subscription value recommendations
-
-## 13. Expected Outcome
-
-The final project delivers an end-to-end subscription auditing system that analyses INR spending, exposes wasted subscriptions visually, detects overpaid screen tiers, and predicts low-usage risk before auto-renewal using statistics and Machine Learning.
+**Project Name:** Subscription Value Auditor  
+**Domain:** Data Analytics and Machine Learning  
+**Language:** Python
