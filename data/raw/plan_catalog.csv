@@ -1,0 +1,20 @@
+service,plan_name,plan_category,billing_cycle,price_inr,screen_limit,profile_limit
+Netflix,Mobile,Time,Monthly,149,1,1
+Netflix,Basic,Time,Monthly,199,1,5
+Netflix,Standard,Time,Monthly,499,2,5
+Netflix,Premium,Time,Monthly,649,4,5
+JioHotstar,Mobile,Time,Monthly,149,1,1
+JioHotstar,Super,Time,Monthly,299,2,4
+JioHotstar,Premium,Time,Monthly,299,4,4
+Amazon Prime,Monthly,Time,Monthly,299,3,6
+Amazon Prime,Annual,Time,Annual,1499,3,6
+Spotify,Individual,Time,Monthly,139,1,1
+Spotify,Duo,Time,Monthly,179,2,2
+Spotify,Family,Time,Monthly,229,6,6
+Google One,Basic 100GB,Utility,Annual,1300,0,1
+Google One,Standard 200GB,Utility,Annual,2100,0,5
+Google One,Premium 2TB,Utility,Annual,6500,0,5
+YouTube Premium,Individual,Time,Monthly,149,1,1
+YouTube Premium,Family,Time,Monthly,299,6,6
+cult.fit,Monthly,Time,Monthly,2500,1,1
+cult.fit,Annual,Time,Annual,15000,1,1

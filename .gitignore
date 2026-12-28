@@ -1,4 +1,4 @@
-# Python virtual environment
+﻿# Python virtual environment
 .venv/
 
 # Python cache files
@@ -11,9 +11,10 @@ __pycache__/
 # Environment variables and secrets
 .env
 
-# Raw downloaded datasets
+# Raw and generated datasets (recreated via src/generate_data.py)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/plan_catalog.csv
 
 # VS Code local settings
 .vscode/
